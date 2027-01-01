@@ -1,0 +1,22 @@
+node_modules
+.output
+.wxt
+docs/
+AGENTS.md
+stats.html
+stats-*.json
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+
+# Local pnpm store
+.pnpm-store/
+
+# The macOS global gitignore's "Icon" rule case-insensitively ignores public/icon.
+# Keep the extension's only icon set tracked in this repository.
+!public/
+!public/icon/
+!public/icon/**

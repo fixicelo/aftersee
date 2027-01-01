@@ -1,0 +1,27 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "jsx": "react-jsx",
+    "types": [],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".wxt/**/*.ts",
+    ".wxt/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".output",
+    "dist",
+    "tests",
+    "vitest.config.ts"
+  ]
+}

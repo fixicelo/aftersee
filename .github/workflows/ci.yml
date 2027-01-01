@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm compile
+
+      - name: Build Chrome
+        run: pnpm build
+
+      - name: Package Chrome
+        run: pnpm zip
+
+      - name: Build Firefox
+        run: pnpm build:firefox
+
+      - name: Package Firefox and AMO source
+        run: pnpm zip:firefox
+
+      - name: Write checksums
+        run: pnpm release:checksums
+
+      - name: Check release artifacts
+        run: |
+          node -e "const fs=require('node:fs');const m=JSON.parse(fs.readFileSync('.output/chrome-mv3/manifest.json','utf8'));if(m.description.length>132)throw new Error('Chrome description is '+m.description.length+' chars (max 132)');if(JSON.stringify(m.host_permissions).includes('all_urls'))throw new Error('unexpected <all_urls> host permission');console.log('Chrome manifest ok:',m.description.length,'char description,',m.host_permissions.length,'host patterns');"
+          node -e "const fs=require('node:fs');const m=JSON.parse(fs.readFileSync('.output/firefox-mv3/manifest.json','utf8'));if(!m.browser_specific_settings?.gecko?.data_collection_permissions?.required?.includes('none'))throw new Error('Firefox manifest is missing data_collection_permissions none');console.log('Firefox manifest ok:',m.browser_specific_settings.gecko.id);"
+          test -f .output/aftersee-*-chrome.zip
+          test -f .output/aftersee-*-firefox.zip
+          test -f .output/aftersee-*-source.zip
+          test -f .output/aftersee-*-source.zip.sha256
+          unzip -l .output/aftersee-*-chrome.zip | tail -1
+          unzip -l .output/aftersee-*-source.zip | tail -1
+
+      - name: Upload Chrome bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: aftersee-chrome-mv3
+          path: |
+            .output/aftersee-*-chrome.zip
+            .output/aftersee-*-chrome.zip.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+
+      - name: Upload Firefox bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: aftersee-firefox-mv3
+          path: |
+            .output/aftersee-*-firefox.zip
+            .output/aftersee-*-firefox.zip.sha256
+          if-no-files-found: error
+          include-hidden-files: true
+
+      - name: Upload AMO source
+        uses: actions/upload-artifact@v4
+        with:
+          name: aftersee-amo-source
+          path: |
+            .output/aftersee-*-source.zip
+            .output/aftersee-*-source.zip.sha256
+          if-no-files-found: error
+          include-hidden-files: true

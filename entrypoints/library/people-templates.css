@@ -1,0 +1,810 @@
+/* People — a directory of the author pages you visited.
+   Scoped to .people and loaded after library.css from People.tsx.
+
+   People read as one roster rather than a field of cards: each author is a
+   single row with an aligned identity, three quiet measures, and one action
+   column. The shared column headings make the numbers comparable at a glance. */
+
+.people {
+  --person-avatar: 52px;
+  --person-gap: 14px;
+  --people-stat: 92px;
+  --people-actions: 232px;
+  --people-gap: 22px;
+  --people-inset: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  container-type: inline-size;
+}
+
+/* ── Page heading + sort control ─────────────────────────────────────── */
+
+.people .people-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 18px;
+}
+
+.people .people-title {
+  margin: 0;
+  color: var(--ink);
+  font: var(--weight-semibold) var(--text-2xl)/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.people .people-sub {
+  margin: 5px 0 0;
+  color: var(--ink-3);
+  font: var(--weight-regular) var(--text-sm)/1.5 var(--sans);
+}
+
+.people .people-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ── One directory surface with shared column labels ─────────────────── */
+
+.people .people-directory {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.people .people-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--people-stat) * 3) var(--people-actions);
+  align-items: center;
+  gap: var(--people-gap);
+  padding: 10px var(--people-inset);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+  color: var(--ink-3);
+  font: var(--weight-medium) var(--text-xs)/1.4 var(--sans);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.people .people-column-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.people .people-columns > :last-child {
+  text-align: right;
+}
+
+.people .people-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.people .person-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--people-stat) * 3) var(--people-actions);
+  align-items: center;
+  gap: var(--people-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 18px var(--people-inset);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 160ms ease;
+}
+
+.people .person-row + .person-row {
+  border-top: 1px solid var(--line);
+}
+
+.people .person-row:hover,
+.people .person-row:focus-within {
+  background: color-mix(in srgb, var(--surface-2) 42%, transparent);
+}
+
+.people .person-row.is-selected {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.people .person-row.is-selected:hover,
+.people .person-row.is-selected:focus-within {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+}
+
+.people .person-row:has(.person-check) {
+  padding-left: calc(var(--people-inset) + 28px);
+}
+
+/* The whole roster row selects, while individual actions stay reachable. */
+.people .person-row > .person-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.people .person-row > .person-cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.people .person-row :is(button, a):not(.person-cover) {
+  position: relative;
+  z-index: 1;
+}
+
+.people .row-check {
+  top: 22px;
+  left: 10px;
+}
+
+/* ── Identity: avatar, name, handle, platform and bio ────────────────── */
+
+.people .person-id {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.people .person-link {
+  display: grid;
+  grid-template-columns: var(--person-avatar) minmax(0, 1fr);
+  column-gap: var(--person-gap);
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.people .person-link:hover .person-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.people .person-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--person-avatar);
+  height: var(--person-avatar);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font: var(--weight-semibold) var(--text-md)/1 var(--sans);
+  letter-spacing: 0.02em;
+  transition: border-color 160ms ease;
+}
+
+.people .person-link:hover .person-avatar,
+.people .person-link:focus-visible .person-avatar {
+  border-color: var(--line-strong);
+}
+
+.people .person-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.people .person-name {
+  min-width: 0;
+  color: var(--ink);
+  font: var(--weight-semibold) var(--text-xl)/1.3 var(--serif);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Indent secondary copy to sit under the name, not under the avatar. */
+.people .person-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding-left: calc(var(--person-avatar) + var(--person-gap));
+  color: var(--ink-3);
+  font: var(--weight-regular) var(--text-sm)/1.45 var(--sans);
+}
+
+.people .person-handle {
+  color: var(--ink-3);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.people .person-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.people .person-platform-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.people .person-followers {
+  color: var(--ink-3);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.people .person-sep {
+  color: var(--line-strong);
+}
+
+.people .person-bio {
+  display: -webkit-box;
+  margin: 0;
+  padding-left: calc(var(--person-avatar) + var(--person-gap));
+  overflow: hidden;
+  color: var(--ink-2);
+  font: var(--weight-regular) var(--text-sm)/1.55 var(--sans);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.people .person-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-width: 0;
+  margin-top: 3px;
+  padding-left: calc(var(--person-avatar) + var(--person-gap));
+}
+
+.people .person-saved-flag,
+.people .person-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font: var(--weight-medium) var(--text-2xs)/1.25 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+.people .person-saved-flag {
+  gap: 4px;
+  border: 1px solid transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.people .person-saved-flag svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+
+.people .person-tag-chip {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+  color: var(--ink-2);
+}
+
+/* ── Numbers: three fixed-width columns aligned across every row ──────── */
+
+.people .person-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.people .person-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Wide rows use the shared column headings; labels return when it stacks. */
+.people .person-stat dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.people .person-stat dd {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-md)/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── Actions: visible posts pill, then quiet destructive/open icons ──── */
+
+.people .person-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.people .person-posts {
+  flex: 0 1 auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.people .person-action-icons {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+}
+
+.people .person-open {
+  flex: none;
+  text-decoration: none;
+}
+
+.people .person-delete {
+  flex: none;
+}
+
+.people .person-save.is-active {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.people .person-delete:hover,
+.people .person-delete:focus-visible {
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ── Empty / no-result: one honest line, on a full-width quiet panel ─── */
+
+.people .people-empty {
+  padding: 28px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.people .people-empty-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-md)/1.5 var(--sans);
+}
+
+.people .people-empty-hint {
+  max-width: 64ch;
+  margin: 4px 0 0;
+  color: var(--ink-3);
+  font: var(--weight-regular) var(--text-sm)/1.6 var(--sans);
+}
+
+/* ── Narrow containers: put measures under identity and show labels ──── */
+
+@container (max-width: 900px) {
+  .people .people-columns {
+    display: none;
+  }
+
+  .people .person-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id actions"
+      "stats stats";
+    align-items: center;
+    gap: 14px 16px;
+    padding: 18px var(--people-inset) 16px;
+  }
+
+  .people .person-id {
+    grid-area: id;
+  }
+
+  .people .person-actions {
+    grid-area: actions;
+    align-self: center;
+  }
+
+  .people .person-stats {
+    grid-area: stats;
+    width: auto;
+    margin-left: calc(var(--person-avatar) + var(--person-gap));
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .people .person-stat dt {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    color: var(--ink-3);
+    font: var(--weight-medium) var(--text-2xs)/1.35 var(--sans);
+    letter-spacing: 0.04em;
+  }
+}
+
+@container (max-width: 600px) {
+  .people .people-head {
+    align-items: flex-start;
+  }
+
+  .people .person-row {
+    --person-avatar: 44px;
+    --person-gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "id"
+      "stats"
+      "actions";
+    align-items: start;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .people .person-row:has(.person-check) {
+    padding-left: calc(16px + 28px);
+  }
+
+  .people .person-stats {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .people .person-actions {
+    justify-content: flex-end;
+  }
+
+  .people .person-name {
+    font-size: var(--text-lg);
+  }
+}
+
+/* ── List: a dense scan, with the same roster data aligned per row ─────── */
+
+.people[data-layout="compact"] {
+  --person-avatar: 32px;
+  --person-gap: 10px;
+  --people-stat: 66px;
+  --people-actions: 232px;
+  --people-gap: 16px;
+  --people-inset: 16px;
+}
+
+.people[data-layout="compact"] .person-name {
+  font: var(--weight-semibold) var(--text-md)/1.35 var(--sans);
+  -webkit-line-clamp: 1;
+}
+
+.people[data-layout="compact"] .person-avatar {
+  font-size: var(--text-xs);
+}
+
+.people[data-layout="compact"] .row-check {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Secondary copy is the first thing to go in a scanning layout. The bio and
+   saved/tag badges remain available in Expanded and Card. */
+.people[data-layout="compact"] .person-bio,
+.people[data-layout="compact"] .person-labels {
+  display: none;
+}
+
+@container (min-width: 720px) {
+  .people[data-layout="compact"] .people-columns {
+    display: grid;
+  }
+
+  .people[data-layout="compact"] .person-row {
+    grid-template-columns: minmax(0, 1fr) calc(var(--people-stat) * 3) var(--people-actions);
+    grid-template-areas: none;
+    align-items: center;
+    gap: var(--people-gap);
+    padding: 9px var(--people-inset);
+  }
+
+  .people[data-layout="compact"] .person-row:has(.person-check) {
+    padding-left: calc(var(--people-inset) + 28px);
+  }
+
+  .people[data-layout="compact"] .person-id {
+    grid-area: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .people[data-layout="compact"] .person-link {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--person-gap);
+    max-width: 70%;
+  }
+
+  .people[data-layout="compact"] .person-name {
+    display: block;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .people[data-layout="compact"] .person-meta {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding-left: 0;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .people[data-layout="compact"] .person-meta > * {
+    margin-right: 5px;
+  }
+
+  .people[data-layout="compact"] .person-meta > :last-child {
+    margin-right: 0;
+  }
+
+  .people[data-layout="compact"] .person-stats {
+    grid-area: auto;
+    align-self: center;
+    width: auto;
+    margin-left: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .people[data-layout="compact"] .person-stat {
+    gap: 0;
+  }
+
+  .people[data-layout="compact"] .person-stat dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .people[data-layout="compact"] .person-stat dd {
+    font: var(--weight-medium) var(--text-sm)/1.4 var(--sans);
+  }
+
+  .people[data-layout="compact"] .person-actions {
+    grid-area: auto;
+    align-self: center;
+  }
+}
+
+/* ── Card: each author as a self-contained record, in an even grid ─────── */
+
+.people[data-layout="gallery"] {
+  --person-avatar: 56px;
+  --person-gap: 14px;
+}
+
+.people[data-layout="gallery"] .people-directory {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.people[data-layout="gallery"] .people-columns {
+  display: none;
+}
+
+.people[data-layout="gallery"] .people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.people[data-layout="gallery"] .person-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "id"
+    "stats"
+    "actions";
+  grid-template-rows: auto 1fr auto;
+  align-items: stretch;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.people[data-layout="gallery"] .person-row + .person-row {
+  border-top: 1px solid var(--line);
+}
+
+.people[data-layout="gallery"] .person-row:hover,
+.people[data-layout="gallery"] .person-row:focus-within {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.people[data-layout="gallery"] .person-row.is-selected {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.people[data-layout="gallery"] .person-row.is-selected:hover,
+.people[data-layout="gallery"] .person-row.is-selected:focus-within {
+  background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+}
+
+.people[data-layout="gallery"] .row-check {
+  top: 12px;
+  right: 12px;
+  left: auto;
+}
+
+.people[data-layout="gallery"] .person-row:has(.person-check) {
+  padding-left: 18px;
+}
+
+.people[data-layout="gallery"] .person-id {
+  display: grid;
+  grid-template-columns: var(--person-avatar) minmax(0, 1fr);
+  column-gap: var(--person-gap);
+  row-gap: 2px;
+  align-content: start;
+  align-items: center;
+}
+
+.people[data-layout="gallery"] .person-link {
+  grid-column: 1 / -1;
+}
+
+.people[data-layout="gallery"] .person-avatar {
+  font-size: var(--text-lg);
+}
+
+.people[data-layout="gallery"] .person-meta {
+  grid-column: 2;
+  padding-left: 0;
+}
+
+.people[data-layout="gallery"] .person-bio {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  padding-left: 0;
+  -webkit-line-clamp: 3;
+}
+
+.people[data-layout="gallery"] .person-labels {
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  padding-left: 0;
+}
+
+.people[data-layout="gallery"] .person-stats {
+  align-self: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.people[data-layout="gallery"] .person-stat {
+  gap: 3px;
+}
+
+.people[data-layout="gallery"] .person-stat + .person-stat {
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.people[data-layout="gallery"] .person-stat dt {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  color: var(--ink-3);
+  font: var(--weight-medium) var(--text-2xs)/1.35 var(--sans);
+  letter-spacing: 0.04em;
+}
+
+.people[data-layout="gallery"] .person-stat dd {
+  font: var(--weight-medium) var(--text-sm)/1.4 var(--sans);
+}
+
+.people[data-layout="gallery"] .person-actions {
+  align-self: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.people[data-layout="gallery"] .person-posts {
+  margin-right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people[data-layout="gallery"] .person-row,
+  .people .person-row,
+  .people .person-avatar {
+    transition: none;
+  }
+}

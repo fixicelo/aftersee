@@ -1,0 +1,750 @@
+/* Aftersee — welcome. A title page for a private feed memory.
+   One calm sheet: the invitation on the left, the two decisions on the right.
+   Nothing is pinned, so consent, chooser and button all stay in normal flow. */
+
+body:has(.welcome) {
+  background: var(--paper);
+}
+
+.welcome {
+  position: relative;
+  min-height: 100vh;
+  padding: 16px clamp(14px, 3vw, 34px) 26px;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A warm wash of afternoon light, and a little paper tooth. */
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(54% 46% at 86% 0%, color-mix(in srgb, var(--amber) 13%, transparent), transparent 72%),
+    radial-gradient(48% 42% at 3% 100%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 74%);
+}
+
+.welcome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .welcome::after {
+    opacity: 0.14;
+    mix-blend-mode: screen;
+  }
+}
+
+.welcome-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  min-height: calc(100svh - 42px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mark--large {
+  width: 40px;
+  height: 40px;
+}
+
+.welcome-brand-text {
+  min-width: 0;
+}
+
+.welcome-word {
+  font: var(--weight-regular) var(--text-2xl)/1 var(--serif);
+  letter-spacing: 0.005em;
+}
+
+.welcome-brand small {
+  display: block;
+  margin-top: 4px;
+  font: var(--weight-medium) var(--text-2xs)/1.3 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.welcome-lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font: var(--weight-medium) var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-3);
+}
+
+.welcome-lang-label {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ---------- the sheet ---------- */
+
+.welcome-card {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  column-gap: clamp(30px, 5vw, 72px);
+  padding: clamp(28px, 4vw, 56px) clamp(24px, 4.4vw, 60px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow:
+    var(--shadow-sm),
+    0 30px 70px -46px rgba(20, 19, 13, 0.32);
+  overflow: hidden;
+}
+
+/* a hair of warm light along the top edge of the sheet */
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--amber) 45%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.welcome-intro {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.welcome-intro h1 {
+  margin: 0;
+  font: var(--weight-regular) clamp(var(--text-4xl), 4.15vw, var(--text-5xl)) / 1.02 var(--serif);
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.welcome-intro h1 span {
+  display: block;
+  padding-bottom: 0.05em;
+}
+
+.welcome-intro h1::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 26px;
+  background: var(--line);
+  transform-origin: left center;
+}
+
+.welcome-hero-accent {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.welcome-lede {
+  margin: 22px 0 0;
+  max-width: 400px;
+  font: var(--weight-regular) var(--text-lg)/1.62 var(--sans);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- setup column ---------- */
+
+.welcome-setup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+
+.setup-head h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 0;
+  font: var(--weight-regular) var(--text-2xl)/1.15 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.setup-head-count {
+  font: var(--weight-medium) var(--text-xs)/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-toggle-chevron {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 220ms var(--ease);
+}
+
+.setup-toggle-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.setup-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.setup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.setup-panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.setup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.setup-count {
+  margin: 0;
+  font: var(--weight-medium) var(--text-xs)/1.4 var(--mono);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.setup-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.setup-platform {
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 11px;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.setup-platform-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--paper);
+  transition:
+    background-color var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+
+.setup-platform:active .setup-check {
+  transform: scale(0.88);
+}
+
+.setup-check.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.setup-check svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.6;
+}
+
+.setup-hint {
+  margin: 6px 0 0;
+  font: var(--weight-regular) var(--text-sm)/1.55 var(--sans);
+}
+
+/* ---------- consent, then the action: normal flow, in that order ---------- */
+
+.consent-card {
+  position: relative;
+  padding: 17px 19px 15px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 46%, var(--surface));
+}
+
+.consent-points {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.consent-points li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.consent-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.consent-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.consent-points li > span:last-child {
+  font: var(--weight-regular) var(--text-md)/1.42 var(--sans);
+  color: var(--ink-2);
+}
+
+.setup-error {
+  margin: 0;
+  font: var(--weight-medium) var(--text-sm)/1.5 var(--sans);
+  color: var(--danger);
+}
+
+.setup-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.setup-start {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: var(--text-lg);
+  letter-spacing: 0.01em;
+  gap: 0;
+}
+
+.setup-start-arrow {
+  display: inline-block;
+  margin-left: 10px;
+  font: var(--weight-regular) var(--text-xl)/1 var(--sans);
+  transition: transform var(--dur-3) var(--ease);
+}
+
+.setup-start:hover .setup-start-arrow {
+  transform: translateX(4px);
+}
+
+.setup-note {
+  display: block;
+  margin: 0;
+  text-align: center;
+  font: var(--weight-medium) var(--text-sm)/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- done state ---------- */
+
+.welcome-card.welcome-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(40px, 6vw, 72px) clamp(22px, 6vw, 60px) 46px;
+  text-align: center;
+}
+
+.welcome-done-mark {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-soft) 45%, transparent);
+}
+
+.welcome-done-mark svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
+}
+
+.welcome-done h1 {
+  margin: 14px 0 0;
+  font: var(--weight-regular) clamp(var(--text-4xl), 5vw, var(--text-5xl)) / 1.08 var(--serif);
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.welcome-done h1:focus {
+  outline: none;
+}
+
+.done-feeds {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.done-feed-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.done-feed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font: var(--weight-semibold) var(--text-sm)/1.2 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease),
+    background var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+.done-feed:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -8px rgba(20, 19, 13, 0.2);
+}
+
+.done-feed svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.done-watch {
+  margin: 22px 0 0;
+  font: var(--weight-medium) var(--text-sm)/1.6 var(--sans);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.done-watch a {
+  color: var(--ink);
+  text-underline-offset: 2px;
+}
+
+.welcome-foot {
+  margin: 18px 0 0;
+  font: var(--weight-medium) var(--text-sm)/1.8 var(--sans);
+  color: var(--ink-3);
+}
+
+/* ---------- entrance choreography ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-brand,
+  .welcome-intro h1,
+  .welcome-lede,
+  .welcome-setup > *,
+  .welcome-done > * {
+    animation: sk-rise 0.8s var(--ease) both;
+  }
+
+  .welcome-brand {
+    animation-name: sk-fade;
+    animation-duration: 0.9s;
+  }
+
+  .welcome-intro h1 {
+    animation-delay: 0.16s;
+    animation-duration: 0.95s;
+  }
+
+  .welcome-lede {
+    animation-delay: 0.3s;
+  }
+
+  .welcome-setup > *:nth-child(1) {
+    animation-delay: 0.24s;
+  }
+
+  .welcome-setup > *:nth-child(2) {
+    animation-delay: 0.32s;
+  }
+
+  .welcome-setup > *:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  .welcome-setup > *:nth-child(4) {
+    animation-delay: 0.48s;
+  }
+
+  .welcome-done > *:nth-child(1) {
+    animation-delay: 0.02s;
+  }
+
+  .welcome-done > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .welcome-done > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .welcome-done > *:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .welcome-done > *:nth-child(5) {
+    animation-delay: 0.34s;
+  }
+
+  .welcome-done > *:nth-child(6) {
+    animation-delay: 0.44s;
+  }
+
+  .welcome-done > *:nth-child(7) {
+    animation-delay: 0.54s;
+  }
+
+  .welcome-intro h1::after {
+    animation: sk-line 1.1s var(--ease) 0.38s both;
+  }
+
+  .setup-panel {
+    animation: sk-rise 0.42s var(--ease) both;
+  }
+}
+
+/* ---------- narrower windows: one column, still no fixed overlays ---------- */
+
+@media (max-width: 900px) {
+  .welcome-inner {
+    max-width: 640px;
+  }
+
+  .welcome-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 28px;
+    padding: 30px clamp(18px, 4.5vw, 34px) 28px;
+  }
+
+  .welcome-lede {
+    max-width: 520px;
+  }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .welcome {
+    padding: 16px 14px 20px;
+  }
+
+  .welcome-inner {
+    min-height: calc(100svh - 36px);
+    gap: 10px;
+  }
+
+  .welcome-brand {
+    gap: 9px;
+  }
+
+  .mark--large {
+    width: 36px;
+    height: 36px;
+  }
+
+  .welcome-word {
+    font-size: var(--text-2xl);
+  }
+
+  .welcome-card {
+    padding: 22px 18px 22px;
+    border-radius: 4px;
+    row-gap: 22px;
+  }
+
+  .welcome-intro h1 {
+    font-size: var(--text-4xl);
+  }
+
+  .welcome-lede {
+    font-size: var(--text-lg);
+  }
+
+  .setup-head h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .setup-platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .consent-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-lang {
+    gap: 0;
+  }
+
+  /* still the label for the select, just visually hidden */
+  .welcome-lang-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  html body .done-feed {
+    min-height: 44px;
+  }
+
+  html body .done-watch a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* A keyboard-only hint has no place in the touch onboarding. */
+  .welcome-foot {
+    display: none;
+  }
+}
+
+/* CJK typography. The stacks are set through the existing custom properties so
+   every rule that already uses var(--sans)/var(--serif) follows the active
+   language. Latin faces stay first so version names and platform names match. */
+
+html[lang="zh-Hant"] {
+  --sans: "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Sans",
+    system-ui, -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "PingFang HK",
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Sans", serif;
+}
+
+html[lang="zh-Hans"] {
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans", system-ui,
+    -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans", serif;
+}
+
+html[lang^="zh"] .welcome-brand small {
+  letter-spacing: 0.14em;
+}
+
+html[lang^="zh"] .welcome-intro h1,
+html[lang^="zh"] .welcome-done h1 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+html[lang^="zh"] .welcome-hero-accent {
+  font-style: normal;
+}
+
+/* CJK headings are full-width characters: keep each line intact in the
+   two-column layout. */
+@media (min-width: 901px) {
+  html[lang^="zh"] .welcome-intro h1 {
+    font-size: clamp(var(--text-3xl), 3.5vw, var(--text-4xl));
+  }
+}

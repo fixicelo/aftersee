@@ -1,0 +1,487 @@
+/* ---------------------------------------------------------------------------
+   Replay — template 07 "一日一頁"
+
+   A quieter reading surface on top of the behaviour in Replay.tsx: a one-line
+   top bar, date + count + long-gap on one line, a two-line card header, one
+   mono stats line, hover/focus-revealed icon actions, and the end-of-archive
+   return. Every rule is scoped under .replay so the other library views keep
+   their own (unchanged) styles.
+   --------------------------------------------------------------------------- */
+
+.replay .replay-bar {
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--paper);
+  backdrop-filter: none;
+}
+
+.replay .replay-date {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.replay .replay-day-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.replay .replay-date-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.replay .replay-count {
+  flex: none;
+  font: var(--weight-medium) var(--text-xs)/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.replay .replay-bar-sep {
+  flex: none;
+  margin: 0 -4px;
+  font: var(--weight-medium) var(--text-sm)/1 var(--mono);
+  color: var(--ink-3);
+  opacity: 0.6;
+}
+
+.replay .replay-progress {
+  min-width: 24px;
+}
+
+.replay .replay-auto[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.replay .replay-help-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.replay .replay-tool[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.replay .replay-close {
+  margin-left: 0;
+}
+
+/* The shortcut hint that used to sit in the bar is now this popover. */
+.replay .replay-help {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  width: min(292px, calc(100vw - 24px));
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 12px 14px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--ink-2);
+}
+
+.replay .replay-help-title {
+  margin: 0 0 8px;
+  font: var(--weight-semibold) var(--text-md)/1.4 var(--sans);
+  color: var(--ink);
+}
+
+.replay .replay-help-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.replay .replay-help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: var(--weight-regular) var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-2);
+}
+
+.replay .replay-help-keys {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.replay .replay-help-keys .kbd {
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: var(--text-2xs);
+  line-height: 1.2;
+  color: var(--ink-2);
+  background: var(--paper);
+}
+
+.replay .replay-help-close {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.replay .replay-day-head {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  gap: 8px;
+  padding: 16px 2px 8px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.replay .replay-day-label {
+  font: var(--weight-semibold) var(--text-lg)/1.35 var(--serif);
+}
+
+.replay .replay-day-count {
+  font: var(--weight-medium) var(--text-sm)/1.35 var(--mono);
+}
+
+.replay .replay-day-head .replay-gap {
+  margin: 0 0 0 2px;
+  padding: 0;
+  text-align: left;
+  font: var(--weight-medium) var(--text-sm)/1.35 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.replay .replay-day-head .replay-gap span {
+  padding: 2px 7px;
+}
+
+/* ---------- card as a quiet sheet ---------------------------------------- */
+
+.replay .replay-post {
+  margin-top: 10px;
+  padding: 12px 14px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.replay .replay-post:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.replay .replay-post:hover {
+  border-color: var(--line-strong);
+}
+
+.replay .replay-post-head {
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.replay .replay-avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--accent-soft);
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+.replay .replay-avatar--fallback {
+  font: var(--weight-semibold) var(--text-xs)/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.replay .replay-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.replay .replay-who-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.replay .replay-author {
+  font: var(--weight-semibold) var(--text-md)/1.3 var(--sans);
+}
+
+.replay .replay-handle {
+  font: var(--weight-regular) var(--text-sm)/1.3 var(--sans);
+}
+
+.replay .replay-who-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 5px;
+  row-gap: 3px;
+  min-width: 0;
+  font: var(--weight-regular) var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-3);
+}
+
+/* The platform badge becomes a 6px tint dot: identity reads as one line. */
+.replay .replay-who-meta .platform-chip {
+  gap: 5px;
+  min-width: 0;
+  font: var(--weight-medium) var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-3);
+}
+
+.replay .replay-who-meta .platform-badge {
+  display: block;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--platform-tint, var(--ink-3));
+  color: var(--platform-ink, #fff);
+  font-size: 0;
+  line-height: 0;
+}
+
+.replay .replay-who-meta .platform-name {
+  max-width: 130px;
+}
+
+.replay .replay-who-meta .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font: var(--weight-medium) var(--text-sm)/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.replay .replay-who-meta .badge-ad {
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.replay .replay-who-meta .quote-pill {
+  font: var(--weight-semibold) var(--text-md)/1 var(--serif);
+}
+
+.replay .replay-source {
+  min-width: 0;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--weight-regular) var(--text-sm)/1.4 var(--sans);
+  color: var(--ink-3);
+}
+
+.replay .replay-meta-sep {
+  opacity: 0.55;
+}
+
+.replay .replay-who-meta .replay-time {
+  margin-left: auto;
+  font: var(--weight-medium) var(--text-xs)/1.4 var(--mono);
+  white-space: nowrap;
+}
+
+.replay .replay-who-meta .replay-time::before {
+  content: "·";
+  margin-right: 5px;
+  opacity: 0.7;
+}
+
+.replay .replay-post-text {
+  margin-top: 9px;
+  font: var(--weight-regular) var(--text-md)/1.6 var(--sans);
+}
+
+/* Portraits stay whole; the figure keeps its surface so letterboxing reads
+   as a stage rather than a broken image. */
+.replay .replay-post-media {
+  margin-top: 10px;
+  background: var(--surface-2);
+}
+
+.replay .replay-post-media img {
+  object-fit: contain;
+}
+
+.replay .replay-quote {
+  background: var(--paper);
+}
+
+.replay .replay-quote .platform-chip {
+  font-size: var(--text-sm);
+}
+
+.replay .replay-quote .badge {
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.replay .replay-quote-link {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+/* ---------- one footer line + hover/focus-revealed actions ---------------- */
+
+.replay .replay-post-foot {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  min-height: 30px;
+}
+
+.replay .replay-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  font: var(--weight-medium) var(--text-sm)/1.45 var(--mono);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.replay .replay-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.replay .replay-stat svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  opacity: 0.8;
+}
+
+.replay .replay-stat-sep {
+  opacity: 0.55;
+}
+
+.replay .replay-post-actions {
+  flex: none;
+  gap: 2px;
+  margin-left: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.replay .replay-post:hover .replay-post-actions,
+.replay .replay-post:focus-within .replay-post-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .replay .replay-post-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.replay .replay-action[aria-pressed="true"] {
+  color: var(--amber);
+}
+
+/* ---------- end of the archive ------------------------------------------- */
+
+.replay .replay-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 22px;
+  padding: 18px 0 32px;
+  font: var(--weight-regular) var(--text-sm)/1.6 var(--mono);
+  color: var(--ink-3);
+}
+
+.replay .replay-end-sep {
+  opacity: 0.55;
+}
+
+.replay .replay-back-latest {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font: var(--weight-semibold) var(--text-sm)/1.4 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: background-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.replay .replay-back-latest:hover {
+  background: var(--accent-soft);
+}
+
+.replay .replay-back-latest:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .replay .replay-bar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  /* On a phone the labelled Auto-scroll pill squeezes the date away. Keep
+     the 44px icon control (its accessible name comes from aria-label) so
+     the date and position still have room. */
+  .replay .replay-auto {
+    padding-inline: 9px;
+  }
+
+  .replay .replay-auto span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay .replay-post,
+  .replay .replay-auto,
+  .replay .replay-tool,
+  .replay .replay-date-btn,
+  .replay .replay-date-btn svg,
+  .replay .replay-close,
+  .replay .replay-action,
+  .replay .replay-post-actions,
+  .replay .replay-back-latest,
+  .replay .replay-progress span {
+    transition: none;
+  }
+}

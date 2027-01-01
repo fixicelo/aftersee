@@ -1,0 +1,529 @@
+body {
+  /* Desktop toolbars size the popup from this explicit width. Do not use
+     100vw here: Chrome's auto-size pass can resolve it against a tiny
+     provisional viewport and collapse the popup to a sliver. Phones override
+     the width below. */
+  width: 360px;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+.popup {
+  padding: 14px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- compact toolbar: pause switch, settings ---------- */
+
+.pop-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  margin: -4px 0;
+}
+
+.pop-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.pop-brand .wordmark {
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pop-brand-icon {
+  flex: none;
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+.pop-switch {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pop-switch-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+.pop-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(23, 23, 15, 0.25);
+  transition: transform 180ms ease;
+}
+
+.pop-switch[aria-checked="true"] .pop-switch-track {
+  background: var(--accent);
+}
+
+.pop-switch[aria-checked="true"] .pop-switch-knob {
+  transform: translateX(14px);
+}
+
+.pop-switch:hover:not(:disabled) .pop-switch-track {
+  opacity: 0.85;
+}
+
+.pop-switch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pop-gear {
+  flex: none;
+}
+
+.paused-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font: var(--weight-medium) var(--text-sm)/1.5 var(--sans);
+}
+
+/* Setup was closed before the data notice was agreed to: say so plainly. */
+.pop-setup {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.pop-setup p {
+  margin: 0;
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-sm)/1.55 var(--sans);
+}
+
+.pop-feed-off {
+  margin: 0;
+  font: var(--weight-regular) var(--text-sm)/1.5 var(--sans);
+  color: var(--ink-2);
+}
+
+/* ---------- archive stats ---------- */
+
+.pop-stats {
+  margin: 0;
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-xs)/1.5 var(--sans);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The site's enabled state is already in the switch. Only clarify an off feed. */
+.pop-tabline.is-off {
+  margin: 0;
+  font: var(--weight-regular) var(--text-xs)/1.5 var(--sans);
+  color: var(--ink-3);
+}
+
+/* ---------- search ---------- */
+
+.pop-search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pop-search-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.pop-search-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.pop-search-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--ink-3);
+}
+
+.pop-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: var(--weight-regular) var(--text-sm)/1.4 var(--sans);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pop-search-input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.pop-search-input::-webkit-search-cancel-button,
+.pop-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.pop-search-clear {
+  flex: none;
+}
+
+.pop-search-hint {
+  margin: 0 2px;
+  font: var(--weight-regular) var(--text-2xs)/1.5 var(--sans);
+  color: var(--ink-3);
+}
+
+/* ---------- inline search results ---------- */
+
+.pop-results {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pop-results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pop-results-count {
+  font: var(--weight-semibold) var(--text-2xs)/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pop-results-all {
+  flex: none;
+}
+
+.pop-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pop-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.pop-result:hover {
+  background: var(--surface-2);
+}
+
+.pop-result-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pop-result-author {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--weight-regular) var(--text-sm)/1.4 var(--serif);
+  color: var(--ink);
+}
+
+.pop-result-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: var(--weight-regular) var(--text-xs)/1.5 var(--sans);
+  color: var(--ink-2);
+}
+
+.pop-result-snippet mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--amber-soft);
+  color: var(--ink);
+}
+
+.pop-result-time {
+  flex: none;
+  white-space: nowrap;
+  font: var(--weight-medium) var(--text-2xs)/1.4 var(--mono);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.pop-result-saved {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--amber);
+}
+
+.pop-results-empty,
+.pop-empty {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font: var(--weight-regular) var(--text-sm)/1.6 var(--sans);
+  color: var(--ink-2);
+}
+
+/* PlatformChip is styled by library.css, which the popup page does not load. */
+.popup .platform-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 28px;
+}
+
+.popup .platform-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--platform-tint, var(--ink-3));
+  color: var(--platform-ink, #fff);
+  font: var(--weight-semibold) var(--text-xs)/1 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- the dock: primary stays reachable while results scroll ---------- */
+
+.pop-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: auto -16px 0;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 20px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.pop-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.pop-open {
+  flex: 1;
+}
+
+.pop-save {
+  flex: none;
+}
+
+.page-save-note {
+  margin: 0;
+  font: var(--weight-regular) var(--text-sm)/1.5 var(--sans);
+  color: var(--ink-2);
+}
+
+.page-save-note.is-error {
+  color: var(--danger);
+}
+
+@media (pointer: coarse) {
+  .popup {
+    padding-inline: 12px;
+  }
+
+  .pop-status {
+    min-height: 44px;
+    margin-block: 0;
+  }
+
+  .pop-switch {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pop-search-input {
+    height: 44px;
+  }
+
+  .pop-results-head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .pop-foot {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-switch-track,
+  .pop-switch-knob,
+  .pop-gear,
+  .pop-save,
+  .pop-search-field,
+  .pop-search-clear,
+  .pop-result {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Editorial refresh (current-year) — the pocket edition
+   ========================================================================== */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 46% at 94% 0%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%),
+    radial-gradient(48% 38% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px;
+  opacity: 0.26;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::after {
+    opacity: 0.12;
+    mix-blend-mode: screen;
+  }
+}
+
+.popup {
+  min-height: 100vh;
+  padding: 16px 16px 0;
+}
+
+/* Size a desktop action popup to its contents. Only the result list should
+   make it taller, up to the browser's popup height. */
+@media (pointer: fine) {
+  html {
+    width: 360px;
+  }
+
+  body {
+    width: 360px;
+    min-width: 360px;
+  }
+
+  .popup {
+    min-height: 0;
+    max-height: 600px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* On a phone the action panel should end with its content instead of
+   stretching a mostly empty page to the full screen. The footer is still
+   sticky if a long result list makes the popup scroll. */
+@media (pointer: coarse) {
+  .popup {
+    min-height: 0;
+    padding: 14px 12px 0;
+  }
+
+  body {
+    width: min(100%, 420px);
+    min-width: 0;
+  }
+
+  .pop-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .pop-save {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: var(--weight-semibold);
+  }
+
+  .pop-save:hover:not(:disabled) {
+    border-color: var(--ink-3);
+    background: var(--surface-2);
+  }
+}

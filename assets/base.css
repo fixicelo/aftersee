@@ -1,0 +1,1034 @@
+/* Aftersee — shared design tokens and primitives.
+   System fonts only: San Francisco / Segoe UI + PingFang / YaHei, with a
+   conventional serif fallback. No webfonts, no downloaded files. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #f3eee3;
+  --paper-deep: #e8e1d1;
+  --surface: #fcf9f1;
+  --surface-2: #ece5d6;
+  --ink: #14130d;
+  --ink-2: #555046;
+  --ink-3: #6b675a;
+  --line: #ded6c5;
+  --line-strong: #c4b9a2;
+  --accent: #1f4a39;
+  --accent-soft: #dde8dc;
+  --amber: #95521c;
+  --amber-soft: #f0e1cc;
+  --danger: #a33a2a;
+  --danger-soft: #f6e3df;
+  --shadow-sm: 0 1px 1px rgba(20, 19, 13, 0.04), 0 2px 8px -2px rgba(20, 19, 13, 0.06);
+  --shadow-md: 0 2px 4px rgba(20, 19, 13, 0.04), 0 16px 40px -12px rgba(20, 19, 13, 0.16);
+  --shadow-lg: 0 40px 100px -32px rgba(20, 19, 13, 0.34);
+  /* Controls: two heights (regular + compact), one pill shape, one menu surface. */
+  --control-height: 36px;
+  --control-height-sm: 32px;
+  --control-radius: 999px;
+  --control-active-border: color-mix(in srgb, var(--accent) 40%, transparent);
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --menu-radius: var(--radius);
+  --menu-radius-item: var(--radius-sm);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti TC", "Songti SC",
+    "Noto Serif CJK TC", "Noto Serif CJK SC", "PingFang HK", "PingFang TC", "Hiragino Sans",
+    "Noto Sans TC", "Microsoft JhengHei", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang HK",
+    "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Type scale — every surface uses these steps, weights, and families. */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+  --text-quote: 66px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 460ms;
+  --dur-4: 820ms;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #11110c;
+    --paper-deep: #0c0c08;
+    --surface: #181810;
+    --surface-2: #22221a;
+    --ink: #f1ecdf;
+    --ink-2: #b7b2a2;
+    --ink-3: #8f8a7b;
+    --line: #2b2b22;
+    --line-strong: #3e3e33;
+    --accent: #97c5a8;
+    --accent-soft: #1f2f25;
+    --amber: #e0a167;
+    --amber-soft: #33261a;
+    --danger: #e28375;
+    --danger-soft: #33201c;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 40px 100px -32px rgba(0, 0, 0, 0.7);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-md)/1.55 var(--sans);
+  font-synthesis: none;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.serif {
+  font-family: var(--serif);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.dim {
+  color: var(--ink-3);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.gap-4 {
+  gap: 4px;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-12 {
+  gap: 12px;
+}
+
+/* ---------- brand ---------- */
+
+.mark {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex: none;
+}
+
+.wordmark {
+  font: var(--weight-regular) var(--text-2xl)/1 var(--serif);
+  letter-spacing: 0.005em;
+}
+
+.wordmark small {
+  display: block;
+  font: var(--weight-medium) var(--text-2xs)/1.4 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 4px;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  appearance: none;
+  min-height: var(--control-height);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--control-radius);
+  padding: 0 14px;
+  font: var(--weight-semibold) var(--text-md)/1.1 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+.btn:hover {
+  background: var(--surface-2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -8px rgba(20, 19, 13, 0.24);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 8px 22px -10px rgba(20, 19, 13, 0.5);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: transparent;
+}
+
+.btn-danger:hover {
+  background: var(--danger-soft);
+}
+
+/* Stateful triggers share one active treatment with primary controls:
+   pressed/expanded actions are accent-soft pills, never a third ink colour. */
+.btn[aria-pressed="true"],
+.btn[aria-expanded="true"],
+.btn.is-active,
+.btn.is-open {
+  border-color: var(--control-active-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+.btn-sm {
+  min-height: var(--control-height-sm);
+  gap: 6px;
+  padding: 0 12px;
+  font-size: var(--text-sm);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border-radius: var(--control-radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease);
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.icon-btn[aria-expanded="true"],
+.icon-btn[aria-pressed="true"],
+.icon-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Dense inline icons (chips, popup fields) keep the circle and feedback but
+   leave room for their label. */
+.icon-btn-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.icon-btn-sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- dropdowns / native selects ----------
+   Every menu trigger uses the same compact pill; the menu surface and its
+   rows are shared by layout, sort, drawer, Replay, and Options menus. */
+
+.ui-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.ui-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  height: var(--control-height-sm);
+  padding: 0 11px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-sm)/1 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+.ui-dropdown-trigger:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ui-dropdown-trigger.is-open,
+.ui-dropdown-trigger[aria-expanded="true"],
+.ui-dropdown-trigger[aria-pressed="true"],
+.ui-dropdown-trigger.is-active,
+details[open] > .ui-dropdown-trigger {
+  border-color: var(--control-active-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ui-dropdown-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ui-dropdown-trigger svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.ui-dropdown-trigger .ui-dropdown-chevron {
+  color: var(--ink-3);
+  transition:
+    transform var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+.ui-dropdown-trigger.is-open .ui-dropdown-chevron,
+.ui-dropdown-trigger[aria-expanded="true"] .ui-dropdown-chevron,
+details[open] > .ui-dropdown-trigger .ui-dropdown-chevron {
+  color: currentColor;
+  transform: rotate(180deg);
+}
+
+select.ui-select {
+  width: auto;
+  height: var(--control-height-sm);
+  min-height: var(--control-height-sm);
+  padding: 0 30px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-sm)/1 var(--sans);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+select.ui-select:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ui-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 208px;
+  max-height: min(60vh, 420px);
+  max-width: min(300px, calc(100vw - 24px));
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--menu-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: ui-menu-in 150ms var(--ease) both;
+}
+
+.ui-dropdown-menu--left {
+  right: auto;
+  left: 0;
+}
+
+.ui-dropdown-menu--up {
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform-origin: bottom right;
+  animation-name: ui-menu-up-in;
+}
+
+.ui-dropdown-heading {
+  padding: 6px 9px 4px;
+  color: var(--ink-3);
+  font: var(--weight-semibold) var(--text-2xs)/1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ui-dropdown-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--menu-radius-item);
+  background: transparent;
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-sm)/1.2 var(--sans);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.ui-dropdown-item:hover,
+.ui-dropdown-item:focus-visible {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-dropdown-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ui-dropdown-item.is-active,
+.ui-dropdown-item[aria-checked="true"],
+.ui-dropdown-item[aria-selected="true"],
+.ui-dropdown-item[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: var(--weight-semibold);
+}
+
+.ui-dropdown-item.is-active:hover,
+.ui-dropdown-item.is-active:focus-visible,
+.ui-dropdown-item[aria-checked="true"]:hover,
+.ui-dropdown-item[aria-checked="true"]:focus-visible,
+.ui-dropdown-item[aria-current="true"]:hover,
+.ui-dropdown-item[aria-current="true"]:focus-visible {
+  background: color-mix(in srgb, var(--accent-soft) 82%, var(--accent));
+  color: var(--accent);
+}
+
+.ui-dropdown-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.ui-dropdown-item.ui-dropdown-danger {
+  color: var(--danger);
+}
+
+.ui-dropdown-item.ui-dropdown-danger:hover,
+.ui-dropdown-item.ui-dropdown-danger:focus-visible {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ui-dropdown-divider {
+  width: auto;
+  height: 1px;
+  margin: 5px 4px;
+  border: 0;
+  background: var(--line);
+}
+
+.ui-dropdown-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.ui-dropdown-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ui-dropdown-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-dropdown-meta {
+  flex: none;
+  color: var(--ink-3);
+  font: var(--weight-medium) var(--text-2xs)/1.35 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ui-dropdown-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink-3);
+  font: var(--weight-medium) var(--text-2xs)/1 var(--mono);
+}
+
+.ui-dropdown-item.is-active .ui-dropdown-key {
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+@keyframes ui-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ui-menu-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dropdown-menu {
+    animation: none;
+  }
+}
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.ui-dropdown-trigger:focus-visible,
+select.ui-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quiet text actions (Select all, Show replies, More details, clear links).
+   They live here so every surface reaches for the same small text button. */
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: 5px;
+  color: var(--ink-3);
+  font: var(--weight-medium) var(--text-xs)/1.4 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.link-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Segmented choice groups (library order, digest range, people sort): one
+   pill housing, 30px options, ink fill for the chosen option. */
+.ui-segmented {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+}
+
+.ui-segmented button {
+  min-width: 44px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--ink-2);
+  font: var(--weight-medium) var(--text-sm)/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease),
+    color var(--dur-2) var(--ease);
+}
+
+.ui-segmented button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.ui-segmented button.is-active,
+.ui-segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- inputs ---------- */
+
+.input {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font: var(--text-md)/1.3 var(--sans);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+select.input {
+  cursor: pointer;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b675a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+}
+
+/* ---------- chips / tags ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: var(--weight-medium) var(--text-sm)/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chip[aria-pressed="true"],
+.chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--weight-semibold) var(--text-2xs)/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font: var(--weight-medium) var(--text-xs)/1.3 var(--sans);
+}
+
+.kbd {
+  font: var(--weight-medium) var(--text-2xs)/1 var(--mono);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 4px;
+  color: var(--ink-3);
+  background: var(--surface);
+}
+
+/* ---------- surfaces ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.hairline {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ---------- misc ---------- */
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: sk-spin 700ms linear infinite;
+}
+
+@keyframes sk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 9px 10px 9px 14px;
+  border-radius: 999px;
+  font: var(--weight-medium) var(--text-sm)/1.3 var(--sans);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  animation: toast-in 160ms ease;
+}
+
+.toast-text {
+  white-space: nowrap;
+}
+
+/* Undo lives in the toast, not in a dialog: the action has to be one click away
+   while the user still remembers what they removed. */
+.toast-action {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  background: transparent;
+  color: inherit;
+  font: var(--weight-semibold) var(--text-sm)/1 var(--sans);
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.toast-action:hover {
+  background: color-mix(in srgb, var(--paper) 14%, transparent);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- motion language ---------- */
+
+@keyframes sk-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes sk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sk-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Native, same-origin page changes (library ↔ settings) cross-fade. */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes sk-vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.995);
+  }
+}
+
+@keyframes sk-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+}
+
+::view-transition-old(root) {
+  animation: sk-vt-out 180ms var(--ease-io) both;
+}
+
+::view-transition-new(root) {
+  animation: sk-vt-in 420ms var(--ease) both;
+}
+
+/* <details> opens with the real height instead of a hard cut (Chrome 131+). */
+@supports selector(::details-content) {
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--dur-3) var(--ease),
+      content-visibility var(--dur-3) allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+    content-visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Phones (and touch-first devices) need real fingertip targets. Keep the
+   compact desktop sizing everywhere else, but let shared controls grow to
+   WCAG's 44px recommendation wherever a touch screen is in use. */
+@media (max-width: 700px), (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+    --control-height-sm: 44px;
+  }
+
+  .icon-btn-sm {
+    width: var(--control-height-sm);
+    height: var(--control-height-sm);
+  }
+
+  html body button,
+  html body select,
+  html body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  html body textarea {
+    min-height: 44px;
+  }
+
+  html body button,
+  html body select {
+    min-width: 44px;
+  }
+
+  html body .btn,
+  html body .icon-btn,
+  html body .link-btn {
+    min-width: 44px;
+  }
+
+  .ui-segmented button,
+  .link-btn {
+    min-height: 44px;
+  }
+}
